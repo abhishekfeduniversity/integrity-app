@@ -31,6 +31,8 @@ SPELLING_EXCEPTIONS = {"our", "ours", "four", "your", "yours", "hour", "hours", 
                        "blog", "dialog", "catalog", "analog", "inter", "enter", "center", "centre", "theatre",
                        "meter", "metre", "liter", "litre", "fiber", "fibre"}
 
+MIN_PROFILE_WORDS = 150
+
 GENERIC_AUTHORS = {"user", "admin", "administrator", "microsoft office user", "windows user", "owner", "author",
                    "unknown", "python-docx", ""}
 
@@ -81,7 +83,7 @@ def _cosine(a: dict, b: dict) -> float:
 def compare_profiles(current: dict, prior: dict) -> list[dict]:
     """Return notable differences, each with the measured values so a reviewer can judge them."""
     diffs: list[dict] = []
-    if current["word_count"] < 300 or prior["word_count"] < 300:
+    if current["word_count"] < MIN_PROFILE_WORDS or prior["word_count"] < MIN_PROFILE_WORDS:
         return diffs
 
     def rel(a: float, b: float) -> float:
@@ -131,7 +133,7 @@ def metadata_observations(meta: dict, student_name: str, word_count: int) -> lis
                         "observation": f"Document metadata field '{label}' is '{value}', which does not match the "
                                        "student's name."})
     minutes = meta.get("total_editing_minutes")
-    if isinstance(minutes, int) and word_count >= 1000 and minutes <= 10:
+    if isinstance(minutes, int) and word_count >= 300 and word_count / max(minutes, 1) > 60:
         obs.append({"field": "total_editing_minutes", "value": minutes,
                     "observation": f"The document records {minutes} minute(s) of total editing time for a "
                                    f"{word_count}-word document."})

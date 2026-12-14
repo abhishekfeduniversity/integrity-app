@@ -16,6 +16,8 @@ class Settings(BaseSettings):
 
     app_name: str = "Federation University – Academic Integrity AI Assistant"
     environment: str = Field(default="development", description="development | test | production")
+    # Shows demo accounts on the sign-in page and allows seeding synthetic data. Disable in production.
+    demo_mode: bool = True
 
     database_url: str = "postgresql+psycopg://postgres@localhost:5432/feduni_integrity"
 

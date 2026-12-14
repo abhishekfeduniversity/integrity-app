@@ -5,6 +5,7 @@ many legitimate sources (books, grey literature, web pages) are not indexed ther
 """
 
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import date
@@ -182,10 +183,22 @@ class CrossrefVerifier:
         agent = "FedUni-Integrity-Assistant/0.1" + (f" (mailto:{s.crossref_mailto})" if s.crossref_mailto else "")
         self.client = client or httpx.Client(timeout=s.http_timeout_seconds, headers={"User-Agent": agent})
 
+    def _get(self, url: str, params: dict | None = None) -> httpx.Response:
+        for attempt in range(3):
+            try:
+                resp = self.client.get(url, params=params)
+                if resp.status_code not in (429, 500, 502, 503, 504) or attempt == 2:
+                    return resp
+            except httpx.TransportError:
+                if attempt == 2:
+                    raise
+            time.sleep(1.0 + attempt)
+        return resp
+
     def verify(self, ref: Reference) -> dict:
         try:
             if ref.doi:
-                resp = self.client.get(f"{self.BASE}/{ref.doi}")
+                resp = self._get(f"{self.BASE}/{ref.doi}")
                 if resp.status_code == 404:
                     return {"status": "not_found", "method": "doi",
                             "note": "The DOI was not found in Crossref. The DOI may be mistyped or registered "
@@ -194,7 +207,7 @@ class CrossrefVerifier:
                 item = resp.json()["message"]
                 return self._compare(ref, item, "doi")
             query = ref.raw[:300]
-            resp = self.client.get(self.BASE, params={"query.bibliographic": query, "rows": 1})
+            resp = self._get(self.BASE, params={"query.bibliographic": query, "rows": 1})
             resp.raise_for_status()
             items = resp.json()["message"].get("items", [])
             if not items:
@@ -230,7 +243,7 @@ def verify_references(references: list[Reference], verifier: CrossrefVerifier | 
         return
     verifier = verifier or CrossrefVerifier()
     targets = references[:limit]
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         for ref, result in zip(targets, pool.map(verifier.verify, targets)):
             ref.verification = result
     for r in references[limit:]:
