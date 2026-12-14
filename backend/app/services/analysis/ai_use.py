@@ -61,23 +61,36 @@ def classify_declaration(text: str | None) -> dict:
     return {"status": "unclear", "tools": []}
 
 
+def excerpt_around(text: str, start: int, end: int, context: int = 90) -> str:
+    """Excerpt extended to word boundaries so quoted evidence is not cut mid-word."""
+    s, e = max(0, start - context), min(len(text), end + context)
+    while s > 0 and not text[s - 1].isspace():
+        s -= 1
+    while e < len(text) and not text[e].isspace():
+        e += 1
+    return ("…" if s > 0 else "") + text[s:e].strip() + ("…" if e < len(text) else "")
+
+
 def find_artefacts(text: str) -> list[Artefact]:
     found: list[Artefact] = []
     for pattern, label in ARTEFACT_PATTERNS:
         for m in re.finditer(pattern, text, re.I | re.M):
-            s, e = max(0, m.start() - 80), min(len(text), m.end() + 80)
-            found.append(Artefact(label, text[s:e].strip(), m.start(), m.end()))
+            near = next((a for a in found if abs(a.start - m.start()) < 120), None)
+            if near:
+                if label not in near.label:
+                    near.label = f"{near.label}; {label}"
+                continue
+            found.append(Artefact(label, excerpt_around(text, m.start(), m.end()), m.start(), m.end()))
             if len(found) > 20:
                 return found
-    return found
+    return sorted(found, key=lambda a: a.start)
 
 
 def find_tool_mentions(text: str, names: list[str]) -> list[Artefact]:
     out = []
     for name in names:
         for m in re.finditer(rf"\b{re.escape(name)}\b", text, re.I):
-            s, e = max(0, m.start() - 80), min(len(text), m.end() + 80)
-            out.append(Artefact(f"Mention of '{name}'", text[s:e].strip(), m.start(), m.end()))
+            out.append(Artefact(f"Mention of '{name}'", excerpt_around(text, m.start(), m.end()), m.start(), m.end()))
     return out[:10]
 
 

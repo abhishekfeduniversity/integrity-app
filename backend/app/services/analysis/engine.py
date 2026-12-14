@@ -344,7 +344,13 @@ def run_engine(db: Session, case: Case, verifier: citations.CrossrefVerifier | N
     # AI-use conditions vs declaration (case-level).
     analysers.append("ai_use_conditions")
     condition = case.assessment.ai_use_condition
-    declaration_text = "\n".join(filter(None, [case.student_ai_declaration] + [d.text for d in declarations]))
+    declaration_parts: list[str] = []
+    for part in [case.student_ai_declaration] + [d.text for d in declarations]:
+        normalised = " ".join((part or "").split())
+        if normalised and not any(normalised in " ".join(p.split()) or " ".join(p.split()) in normalised
+                                  for p in declaration_parts):
+            declaration_parts.append(part.strip())
+    declaration_text = "\n".join(declaration_parts)
     declaration = ai_use.classify_declaration(declaration_text)
     conflict = ai_use.condition_conflict(condition, declaration)
     decl_ref_doc = declarations[0] if declarations else None

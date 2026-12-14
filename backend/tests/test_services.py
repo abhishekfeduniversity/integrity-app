@@ -94,7 +94,9 @@ def test_ai_declaration_and_artefacts():
     assert ai_use.condition_conflict("not_permitted", decl)
     assert ai_use.condition_conflict("permitted_with_acknowledgement", decl) is None
     arts = ai_use.find_artefacts("See https://x.org/a?utm_source=chatgpt.com. As an AI language model I agree.")
-    assert len(arts) == 2
+    assert len(arts) == 1 and "ChatGPT" in arts[0].label and "Self-description" in arts[0].label
+    far = ai_use.find_artefacts("As an AI language model, yes." + " filler" * 40 + " utm_source=chatgpt.com")
+    assert len(far) == 2
 
 
 def _result(findings, citations_):

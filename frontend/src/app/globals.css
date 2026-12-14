@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-sora);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Federation University brand tokens, extracted from the public website stylesheet
+ * (federation.edu.au /statics/components.css). See src/lib/brand.ts.
+ */
+:root {
+  --fu-navy: #041243;
+  --fu-blue: #22397e;
+  --fu-royal: #0602ff;
+  --fu-purple: #7d127a;
+  --fu-mint: #69dfa1;
+  --fu-mint-dark: #0ac46b;
+  --fu-cool-grey: #413e3d;
+  --fu-sky-tint: #e0e9f2;
+  --fu-night-sky: #ccdbea;
+  --fu-lima-grey: #cdd0d9;
+  --fu-danger: #b9334b;
+
+  --background: #f4f5f8;
+  --foreground: #1b1f2e;
+  --card: #ffffff;
+  --card-foreground: #1b1f2e;
+  --popover: #ffffff;
+  --popover-foreground: #1b1f2e;
+  --primary: var(--fu-navy);
+  --primary-foreground: #ffffff;
+  --secondary: var(--fu-sky-tint);
+  --secondary-foreground: var(--fu-navy);
+  --muted: #eef0f4;
+  --muted-foreground: #5b6072;
+  --accent: #e8edf6;
+  --accent-foreground: var(--fu-navy);
+  --destructive: var(--fu-danger);
+  --border: #dfe2ea;
+  --input: #cdd0d9;
+  --ring: var(--fu-blue);
+  --chart-1: #041243;
+  --chart-2: #0602ff;
+  --chart-3: #7d127a;
+  --chart-4: #0ac46b;
+  --chart-5: #f29912;
+  --radius: 0.375rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1b1f2e;
+  --sidebar-primary: var(--fu-navy);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef2fa;
+  --sidebar-accent-foreground: var(--fu-navy);
+  --sidebar-border: #e3e6ee;
+  --sidebar-ring: var(--fu-blue);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+@layer base {
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-sora), var(--font-sans), sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@theme inline {
+  --color-fu-navy: var(--fu-navy);
+  --color-fu-blue: var(--fu-blue);
+  --color-fu-royal: var(--fu-royal);
+  --color-fu-purple: var(--fu-purple);
+  --color-fu-mint: var(--fu-mint);
+  --color-fu-mint-dark: var(--fu-mint-dark);
+  --color-fu-grey: var(--fu-cool-grey);
+  --color-fu-sky: var(--fu-sky-tint);
+}
+
+mark.evidence-highlight {
+  background: #fff1b8;
+  color: inherit;
+  padding: 0 1px;
+  border-radius: 2px;
+}

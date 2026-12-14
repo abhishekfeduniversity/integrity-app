@@ -49,7 +49,7 @@ def execute_analysis(db: Session, analysis: AIAnalysis, verifier: CrossrefVerifi
         engine_json["case_context"].pop("student_number", None)
         analysis.engine_results = engine_json
         analysis.report = report.model_dump()
-        analysis.policy_versions = sorted({f"{c['policy_title']} (v{c['version_label']})" for c in result.citations})
+        analysis.policy_versions = sorted({f"{c['policy_title']} ({c['version_label']})" for c in result.citations})
         analysis.status = AnalysisStatus.COMPLETED.value
         analysis.completed_at = datetime.now(timezone.utc)
         audit(db, "analysis.completed", None, entity_type="analysis", entity_id=analysis.id, case_id=case.id,

@@ -35,6 +35,7 @@ from app.services.llm import active_provider
 
 router = APIRouter(prefix="/api", tags=["dashboard"])
 
+QUIET_ACTIONS = ("case.viewed", "evidence.viewed", "evidence.downloaded", "report.downloaded")
 MIN_CELL = 5  # aggregate cells below this size are suppressed to reduce re-identification risk
 
 
@@ -65,7 +66,7 @@ def dashboard(user: User = Depends(get_current_user), db: Session = Depends(get_
     by_cat = dict(db.execute(select(CaseCategory.category, func.count()).where(CaseCategory.case_id.in_(ids))
                              .group_by(CaseCategory.category)).all())
     recent = db.scalars(base.order_by(Case.updated_at.desc()).limit(6)).unique().all()
-    activity = db.scalars(select(AuditLog).where(AuditLog.case_id.in_(ids), AuditLog.action != "case.viewed")
+    activity = db.scalars(select(AuditLog).where(AuditLog.case_id.in_(ids), AuditLog.action.notin_(QUIET_ACTIONS))
                           .order_by(AuditLog.created_at.desc()).limit(10)).all()
     refs = dict(db.execute(select(Case.id, Case.reference).where(Case.id.in_({a.case_id for a in activity}))).all())
     total = sum(by_status.values())

@@ -369,10 +369,12 @@ def _seed_history(db: Session, users: dict[str, User]) -> None:
         _move(db, case, CaseStatus.SUBMITTED, edu, None, submitted)
         _move(db, case, CaseStatus.AWAITING_REVIEW, off, None, submitted + timedelta(days=2))
         case.assigned_officer_id = off.id
+        case.updated_at = submitted + timedelta(days=2)
         stage = rng.random()
         if stage < 0.15:
             continue
         _move(db, case, CaseStatus.UNDER_INVESTIGATION, off, None, submitted + timedelta(days=5))
+        case.updated_at = submitted + timedelta(days=5)
         if stage < 0.3:
             continue
         decided = submitted + timedelta(days=rng.randint(10, 45))
