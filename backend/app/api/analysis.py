@@ -8,7 +8,7 @@ from app.audit import audit
 from app.config import get_settings
 from app.db import get_db
 from app.deps import can_view_case, get_case_for_user, get_current_user
-from app.domain import AnalysisStatus, CaseStatus, EDUCATOR_EDITABLE, RoleName
+from app.domain import EDUCATOR_EDITABLE, AnalysisStatus, CaseStatus, RoleName
 from app.models import AIAnalysis, Case, CaseComment, CaseStatusHistory, Report, User
 from app.services.analysis.runner import run_analysis_job
 from app.services.llm import active_provider

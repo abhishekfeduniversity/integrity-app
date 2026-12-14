@@ -20,7 +20,17 @@ from app.domain import (
     CaseStatus,
     RoleName,
 )
-from app.models import AIAnalysis, AuditLog, Case, CaseCategory, ChatMessage, Course, Assessment, PolicyDocument, User
+from app.models import (
+    AIAnalysis,
+    Assessment,
+    AuditLog,
+    Case,
+    CaseCategory,
+    ChatMessage,
+    Course,
+    PolicyDocument,
+    User,
+)
 from app.services.llm import active_provider
 
 router = APIRouter(prefix="/api", tags=["dashboard"])

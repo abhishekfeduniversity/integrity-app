@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     demo_mode: bool = True
 
     database_url: str = "postgresql+psycopg://postgres@localhost:5432/feduni_integrity"
+    test_database_url: str | None = None
 
     storage_dir: Path = BACKEND_DIR / "storage"
     max_upload_mb: int = 20
@@ -30,6 +31,7 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     login_max_attempts: int = 5
     login_lockout_minutes: int = 15
+    bcrypt_rounds: int = 12
 
     cors_origins: list[str] = ["http://localhost:3000"]
 

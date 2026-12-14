@@ -141,8 +141,8 @@ def list_cases(
 def create_case(body: CaseInput, request: Request, user: User = Depends(require_roles(RoleName.EDUCATOR)),
                 db: Session = Depends(get_db)):
     case = Case(reference="pending", created_by_id=user.id, status=CaseStatus.DRAFT.value)
-    db.add(case)
     _apply_input(db, case, body)
+    db.add(case)
     db.flush()
     prefix = get_value(db, "case_reference_prefix") or "AIC"
     case.reference = f"{prefix}-{datetime.now(timezone.utc):%Y}-{case.id:05d}"
