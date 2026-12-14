@@ -1,0 +1,32 @@
+# Secrets / local config
+.env
+.env.local
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+
+# Local data (sensitive: evidence uploads, DB files)
+backend/.pgdata/
+backend/storage/
+backend/tests/.storage/
+
+# Node
+node_modules/
+.next/
+out/
+frontend/.env*.local
+*.tsbuildinfo
+next-env.d.ts
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
